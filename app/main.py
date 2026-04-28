@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from routers import projects
+from api import projects
 
 app = FastAPI()
 
