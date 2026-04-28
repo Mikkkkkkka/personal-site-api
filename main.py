@@ -7,6 +7,6 @@ app = FastAPI()
 app.include_router(projects.router)
 
 
-@app.get("/")
+@app.get("/ping")
 def root():
-    return {"message": "Hello World"}
+    return {"message": "pong!"}
