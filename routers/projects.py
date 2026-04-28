@@ -20,12 +20,12 @@ class ProjectCreate(BaseModel):
 
 
 @router.get("/")
-async def get_projects() -> list[Project]:
+def get_projects() -> list[Project]:
     return [Project(id=key, **value) for key, value in projects.items()]
 
 
 @router.post("/")
-async def create_project(project: ProjectCreate) -> Project:
+def create_project(project: ProjectCreate) -> Project:
     project_id = len(projects)
     entity = project.model_dump()
     projects[project_id] = entity
@@ -33,20 +33,20 @@ async def create_project(project: ProjectCreate) -> Project:
 
 
 @router.get("/{project_id}")
-async def get_project(project_id: int) -> Project:
+def get_project(project_id: int) -> Project:
     entity = projects[project_id]
     return Project(**entity)
 
 
 @router.put("/{project_id}")
-async def update_project(project_id: int, project: Project) -> Project:
+def update_project(project_id: int, project: Project) -> Project:
     entity = project.model_dump()
     projects[project_id - 1] = entity
     return entity
 
 
 @router.delete("/{project_id}")
-async def delete_project(project_id: int):
+def delete_project(project_id: int):
     del projects[project_id - 1]
     return {"message": f"Project {project_id} deleted"}
 

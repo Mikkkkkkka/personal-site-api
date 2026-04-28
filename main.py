@@ -8,5 +8,5 @@ app.include_router(projects.router)
 
 
 @app.get("/")
-async def root():
+def root():
     return {"message": "Hello World"}
