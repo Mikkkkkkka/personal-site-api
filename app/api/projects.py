@@ -21,37 +21,37 @@ class ProjectCreate(BaseModel):
 
 @router.get("/")
 def get_projects() -> list[Project]:
-    return [Project(id=key, **value) for key, value in projects.items()]
+    return [Project(id=key, **value) for key, value in projects_repo.items()]
 
 
 @router.post("/")
 def create_project(project: ProjectCreate) -> Project:
-    project_id = len(projects)
+    project_id = len(projects_repo)
     entity = project.model_dump()
-    projects[project_id] = entity
+    projects_repo[project_id] = entity
     return Project(id=project_id, **entity)
 
 
 @router.get("/{project_id}")
 def get_project(project_id: int) -> Project:
-    entity = projects[project_id]
+    entity = projects_repo[project_id]
     return Project(**entity)
 
 
 @router.put("/{project_id}")
 def update_project(project_id: int, project: Project) -> Project:
     entity = project.model_dump()
-    projects[project_id - 1] = entity
+    projects_repo[project_id - 1] = entity
     return entity
 
 
 @router.delete("/{project_id}")
 def delete_project(project_id: int):
-    del projects[project_id - 1]
+    del projects_repo[project_id - 1]
     return {"message": f"Project {project_id} deleted"}
 
 
-projects = {
+projects_repo = {
     1: {"name": "generic-marketplace", "source": "https://github.com/Mikkkkkkkk/generic-marketplace", "link": None,
         "description": "A backend for a generic marketplace.", },
     2: {"name": "cat-accouts-api", "source": "https://github.com/Mikkkkkkk/cat-accouts-api", "link": None,
