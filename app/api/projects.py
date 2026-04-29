@@ -12,6 +12,10 @@ class Project(BaseModel):
     description: str
 
 
+class ProjectsPage(BaseModel):
+    data: list[Project]
+
+
 class ProjectCreate(BaseModel):
     name: str
     source: str
@@ -20,8 +24,9 @@ class ProjectCreate(BaseModel):
 
 
 @router.get("/")
-def get_projects() -> list[Project]:
-    return [Project(id=key, **value) for key, value in projects_repo.items()]
+def get_projects() -> ProjectsPage:
+    projects = [Project(id=key, **value) for key, value in projects_repo.items()]
+    return ProjectsPage(data=projects)
 
 
 @router.post("/")
@@ -41,7 +46,7 @@ def get_project(project_id: int) -> Project:
 @router.put("/{project_id}")
 def update_project(project_id: int, project: Project) -> Project:
     entity = project.model_dump()
-    projects_repo[project_id - 1] = entity
+    projects_repo[project_id] = entity
     return entity
 
 
