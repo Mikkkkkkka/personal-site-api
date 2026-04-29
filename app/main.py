@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from api import projects
+from app.api import projects
 
 app = FastAPI()
 
