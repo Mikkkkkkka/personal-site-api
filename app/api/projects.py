@@ -31,7 +31,7 @@ def get_projects() -> ProjectsPage:
 
 @router.post("/")
 def create_project(project: ProjectCreate) -> Project:
-    project_id = len(projects_repo)
+    project_id = len(projects_repo) + 1
     entity = project.model_dump()
     projects_repo[project_id] = entity
     return Project(id=project_id, **entity)
@@ -52,7 +52,7 @@ def update_project(project_id: int, project: Project) -> Project:
 
 @router.delete("/{project_id}")
 def delete_project(project_id: int):
-    del projects_repo[project_id - 1]
+    del projects_repo[project_id]
     return {"message": f"Project {project_id} deleted"}
 
 
